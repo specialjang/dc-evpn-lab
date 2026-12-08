@@ -1,0 +1,40 @@
+### 장애 전
+--- 192.168.100.2 ping statistics ---
+20 packets transmitted, 20 packets received, 0% packet loss
+round-trip min/avg/max = 0.120/0.180/0.396 ms
+### spine1 장애 (eth1, eth2 down)
+--- 192.168.100.2 ping statistics ---
+20 packets transmitted, 20 packets received, 0% packet loss
+round-trip min/avg/max = 0.112/0.147/0.207 ms
+Routing entry for 10.0.0.12/32
+  Known via "bgp", distance 20, metric 0, best
+  Last update 00:00:07 ago
+  * 10.1.2.0, via eth2, weight 1
+
+### spine1 복구
+
+IPv4 Unicast Summary:
+BGP router identifier 10.0.0.11, local AS number 65101 VRF default vrf-id 0
+BGP table version 8
+RIB entries 7, using 896 bytes of memory
+Peers 2, using 34 KiB of memory
+Peer groups 1, using 64 bytes of memory
+
+Neighbor         V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+spine1(10.1.1.0) 4      65000       346       348        8    0    0 00:00:15            2        4 FRRouting/10.1.1_git
+spine2(10.1.2.0) 4      65000       337       341        8    0    0 00:16:07            2        4 FRRouting/10.1.1_git
+
+Total number of neighbors 2
+
+L2VPN EVPN Summary:
+BGP router identifier 10.0.0.11, local AS number 65101 VRF default vrf-id 0
+BGP table version 0
+RIB entries 3, using 384 bytes of memory
+Peers 2, using 34 KiB of memory
+Peer groups 1, using 64 bytes of memory
+
+Neighbor         V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+spine1(10.1.1.0) 4      65000       346       348        6    0    0 00:00:15            2        4 FRRouting/10.1.1_git
+spine2(10.1.2.0) 4      65000       337       341        6    0    0 00:16:07            2        4 FRRouting/10.1.1_git
+
+Total number of neighbors 2

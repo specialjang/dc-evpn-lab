@@ -1,0 +1,21 @@
+### leaf2 RT를 65000:999로 변경
+
+--- 192.168.100.2 ping statistics ---
+20 packets transmitted, 0 packets received, 100% packet loss
+VNI: 100
+ Type: L2
+ Vlan: 1
+ Bridge: br100
+ Tenant VRF: default
+ VxLAN interface: vxlan100
+ VxLAN ifIndex: 3
+ SVI interface: br100
+ SVI ifIndex: 2
+ Local VTEP IP: 10.0.0.12
+ Mcast group: 0.0.0.0
+ No remote VTEPs known for this VNI
+ Number of MACs (local and remote) known for this VNI: 1
+ Number of ARPs (IPv4 and IPv6, local and remote) known for this VNI: 0
+ Advertise-gw-macip: No
+ Advertise-svi-macip: No
+### 원복

@@ -1,0 +1,55 @@
+### [leaf1] VNI 상태
+$ vtysh -c show evpn vni
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF                           
+100        L2   vxlan100              2        0        1               default                              
+
+### [leaf1] 원격 VTEP 목록
+$ vtysh -c show evpn vni 100
+VNI: 100
+ Type: L2
+ Vlan: 1
+ Bridge: br100
+ Tenant VRF: default
+ VxLAN interface: vxlan100
+ VxLAN ifIndex: 3
+ SVI interface: br100
+ SVI ifIndex: 2
+ Local VTEP IP: 10.0.0.11
+ Mcast group: 0.0.0.0
+ Remote VTEPs for this VNI:
+  10.0.0.12 flood: HER
+ Number of MACs (local and remote) known for this VNI: 2
+ Number of ARPs (IPv4 and IPv6, local and remote) known for this VNI: 0
+ Advertise-gw-macip: No
+ Advertise-svi-macip: No
+
+### [leaf1] EVPN 경로 (Type-3)
+$ vtysh -c show bgp l2vpn evpn route type multicast
+BGP table version is 3, local router ID is 10.0.0.11
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal
+Origin codes: i - IGP, e - EGP, ? - incomplete
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]
+
+   Network          Next Hop            Metric LocPrf Weight Path
+                    Extended Community
+Route Distinguisher: 10.0.0.11:2
+ *>  [3]:[0]:[32]:[10.0.0.11]
+                    10.0.0.11(leaf1)
+                                                       32768 i
+                    ET:8 RT:65000:100
+Route Distinguisher: 10.0.0.12:2
+ *>  [3]:[0]:[32]:[10.0.0.12]
+                    10.0.0.12(spine1)
+                                                           0 65000 65102 i
+                    RT:65000:100 ET:8
+ *   [3]:[0]:[32]:[10.0.0.12]
+                    10.0.0.12(spine2)
+                                                           0 65000 65102 i
+                    RT:65000:100 ET:8
+
+Displayed 2 prefixes (3 paths) (of requested type)
+

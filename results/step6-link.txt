@@ -1,0 +1,10 @@
+### leaf1 eth1 down
+--- 192.168.100.2 ping statistics ---
+20 packets transmitted, 20 packets received, 0% packet loss
+round-trip min/avg/max = 0.119/0.148/0.219 ms
+Routing entry for 10.0.0.12/32
+  Known via "bgp", distance 20, metric 0, best
+  Last update 00:00:07 ago
+  * 10.1.2.0, via eth2, weight 1
+
+### 복구
