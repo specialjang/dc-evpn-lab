@@ -1,4 +1,4 @@
-# EVPN-VXLAN Leaf-Spine 데이터센터 네트워크 실습
+# EVPN-VXLAN Leaf-Spine 데이터센터 네트워크 Test-Bed
 
 containerlab과 FRRouting으로 Spine 2대, Leaf 2대 구조의 데이터센터 네트워크를 직접 구성하고, eBGP 언더레이와 BGP EVPN 오버레이로 서로 다른 Leaf에 붙은 두 호스트를 같은 L2(VNI 100)로 연결한 개인 실습입니다. 장애 상황 3가지를 일부러 만들어 이중화와 설정 오류가 통신에 어떤 영향을 주는지 확인했습니다.
 
